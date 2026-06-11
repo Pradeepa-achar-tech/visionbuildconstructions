@@ -10,7 +10,7 @@ export const site = {
   legalName: 'Vision Build Constructions',
   tagline: 'Building Homes & Landmarks Across Coastal Karnataka',
   shortDescription:
-    'Vision Build Constructions designs and builds premium residential homes, villas and commercial buildings across coastal Karnataka — from Mangalore to Gokarna. Turnkey construction, transparent pricing, on-time delivery.',
+    'Vision Build Constructions is a Kundapura-based builder designing and constructing premium residential homes, villas and commercial buildings across coastal Karnataka. Turnkey construction, transparent pricing, on-time delivery.',
 
   // ---- Contact / NAP (Name, Address, Phone) — keep IDENTICAL everywhere ----
   phoneDisplay: '+91 99803 11470',
@@ -79,7 +79,36 @@ export type Town = {
   blurb: string;
 };
 
+// Ordered by service priority — Kundapura (home base) first. This order drives
+// the areaServed schema, footer, location grid and marquee.
 export const towns: Town[] = [
+  {
+    slug: 'kundapura',
+    name: 'Kundapura',
+    district: 'Udupi',
+    lat: 13.6256,
+    lng: 74.692,
+    blurb:
+      'Our home base. From our Kundapura office we build independent houses, villas, rental blocks and commercial spaces across the town and its surrounding villages — fast site visits, local sourcing and built to last in the coastal belt.',
+  },
+  {
+    slug: 'shiroor',
+    name: 'Shiroor',
+    district: 'Udupi',
+    lat: 13.71,
+    lng: 74.64,
+    blurb:
+      'Just up the coast from our Kundapura office — quality residential and commercial construction in Shiroor along the NH-66 corridor.',
+  },
+  {
+    slug: 'byndoor',
+    name: 'Byndoor',
+    district: 'Udupi',
+    lat: 13.868,
+    lng: 74.636,
+    blurb:
+      'Modern homes and commercial units in Byndoor and the Bhatkal-belt villages, built for coastal weather with clear, honest budgeting.',
+  },
   {
     slug: 'udupi',
     name: 'Udupi',
@@ -88,24 +117,6 @@ export const towns: Town[] = [
     lng: 74.7421,
     blurb:
       'Temple-town living meets modern design. We build vaastu-aligned homes and commercial spaces across Udupi, Manipal and Malpe.',
-  },
-  {
-    slug: 'mangalore',
-    name: 'Mangalore',
-    district: 'Dakshina Kannada',
-    lat: 12.9141,
-    lng: 74.856,
-    blurb:
-      'From sea-facing villas to retail showrooms, we deliver durable, coastal-climate-ready construction throughout Mangalore.',
-  },
-  {
-    slug: 'kundapura',
-    name: 'Kundapura',
-    district: 'Udupi',
-    lat: 13.6256,
-    lng: 74.692,
-    blurb:
-      'Trusted home builders in Kundapura — independent houses, rental blocks and shops built to last in the coastal belt.',
   },
   {
     slug: 'honnavar',
@@ -126,22 +137,13 @@ export const towns: Town[] = [
       'Holiday homes, homestays and beachside builds — designed for Gokarna’s tourism appeal and salt-air durability.',
   },
   {
-    slug: 'shiroor',
-    name: 'Shiroor',
-    district: 'Udupi',
-    lat: 13.71,
-    lng: 74.64,
+    slug: 'mangalore',
+    name: 'Mangalore',
+    district: 'Dakshina Kannada',
+    lat: 12.9141,
+    lng: 74.856,
     blurb:
-      'Quality residential and commercial construction in Shiroor, on the Udupi–Uttara Kannada corridor (NH-66).',
-  },
-  {
-    slug: 'byndoor',
-    name: 'Byndoor',
-    district: 'Udupi',
-    lat: 13.868,
-    lng: 74.636,
-    blurb:
-      'Modern homes and commercial units in Byndoor and Bhatkal-belt villages, built for coastal weather and budget clarity.',
+      'From sea-facing villas to retail showrooms, we deliver durable, coastal-climate-ready construction throughout Mangalore.',
   },
 ];
 
