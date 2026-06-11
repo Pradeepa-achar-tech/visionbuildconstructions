@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#faf8f3"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#b07a1d"/>
+  <rect x="80" y="84" width="64" height="64" rx="8" fill="#1a1712"/>
+  <text x="112" y="130" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#faf8f3" text-anchor="middle">V</text>
+  <text x="166" y="116" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#1a1712">Vision Build</text>
+  <text x="166" y="142" font-family="Arial, sans-serif" font-size="13" letter-spacing="4" font-weight="700" fill="#b07a1d">CONSTRUCTIONS</text>
+  <text x="80" y="320" font-family="Georgia, serif" font-size="74" font-weight="700" fill="#1a1712">Homes &amp; landmarks,</text>
+  <text x="80" y="406" font-family="Georgia, serif" font-size="74" font-weight="700" fill="#1a1712">built to last.</text>
+  <text x="80" y="486" font-family="Arial, sans-serif" font-size="27" fill="#766c5c">Udupi · Mangalore · Kundapura · Honnavar · Gokarna · Shiroor · Byndoor</text>
+  <text x="80" y="546" font-family="Arial, sans-serif" font-size="22" fill="#b07a1d">Turnkey residential &amp; commercial construction · Coastal Karnataka</text>
+</svg>

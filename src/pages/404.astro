@@ -1,0 +1,18 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.tsx';
+import { nav } from '@/data/site';
+---
+<Layout title="Page Not Found" description="The page you're looking for doesn't exist." noindex={true}>
+  <section class="grid min-h-[75vh] place-items-center px-5 pt-24">
+    <div class="text-center">
+      <p class="font-display text-7xl font-semibold text-accent">404</p>
+      <h1 class="mt-4 h-display text-3xl">This page is still under construction</h1>
+      <p class="mt-3 text-muted">The page you're after doesn't exist or has moved.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-2">
+        {nav.map((n) => <a href={n.href} class="rounded-full border border-line px-4 py-2 text-sm text-ink/75 hover:border-ink/40 hover:text-ink">{n.label}</a>)}
+      </div>
+      <a href="/" class="btn-primary mt-8"><Icon name="Home" size={16} /> Back to home</a>
+    </div>
+  </section>
+</Layout>

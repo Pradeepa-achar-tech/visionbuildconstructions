@@ -1,0 +1,74 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.tsx';
+import { projects, whatsappLink } from '@/data/site';
+
+const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+---
+
+<Layout
+  title="Our Projects — Homes & Commercial Builds in Coastal Karnataka"
+  description="A portfolio of residential villas, homes, showrooms and commercial buildings completed by Vision Build Constructions across Udupi, Mangalore, Gokarna and the coastal belt."
+>
+  <section class="bg-sand pt-36 pb-16 sm:pt-44 sm:pb-20">
+    <div class="container-x">
+      <span class="eyebrow no-rule reveal">Portfolio</span>
+      <h1 class="reveal mt-5 h-display text-4xl sm:text-5xl lg:text-6xl" data-delay="60">Work we're proud of</h1>
+      <p class="reveal mt-5 max-w-2xl text-lg leading-relaxed text-muted" data-delay="120">A selection of homes and commercial spaces delivered across the coast. <span class="text-ink/50">(Placeholder images — replace with your real project photos.)</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x">
+      <!-- Filter buttons -->
+      <div class="reveal mb-12 flex flex-wrap gap-2.5" id="filter-bar">
+        {categories.map((c, i) => (
+          <button data-filter={c} class:list={['filter-btn rounded-full border px-5 py-2.5 text-sm font-medium transition-all', i === 0 ? 'border-ink bg-ink text-paper' : 'border-line text-ink/70 hover:border-ink/40']}>{c}</button>
+        ))}
+      </div>
+
+      <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" id="project-grid">
+        {projects.map((p, i) => (
+          <article class="reveal project-item group" data-category={p.category} data-delay={(i % 3) * 60}>
+            <div class="relative overflow-hidden rounded-xl">
+              <img src={p.image} alt={`${p.title} — ${p.location}`} width="900" height="675" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              <span class="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-medium text-ink backdrop-blur">{p.category}</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-display text-lg font-semibold text-ink">{p.title}</h3>
+              <p class="text-sm text-muted">{p.location} · {p.area}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="reveal mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl border border-line bg-cream p-8 text-center sm:flex-row sm:text-left">
+        <div>
+          <h2 class="font-display text-2xl font-semibold text-ink">Have a project in mind?</h2>
+          <p class="mt-1.5 text-muted">Let's turn your plot into something you'll be proud of.</p>
+        </div>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-primary shrink-0">Start your project <Icon name="ArrowRight" size={15} /></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const items = document.querySelectorAll<HTMLElement>('.project-item');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach((b) => {
+        b.classList.remove('border-ink', 'bg-ink', 'text-paper');
+        b.classList.add('border-line', 'text-ink/70');
+      });
+      btn.classList.add('border-ink', 'bg-ink', 'text-paper');
+      btn.classList.remove('border-line', 'text-ink/70');
+      items.forEach((item) => {
+        const show = filter === 'All' || item.dataset.category === filter;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

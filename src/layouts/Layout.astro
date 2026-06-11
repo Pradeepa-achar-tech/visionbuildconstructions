@@ -1,0 +1,59 @@
+---
+import '@/styles/global.css';
+import BaseHead from '@/components/BaseHead.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import FloatingCTA from '@/components/FloatingCTA.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema?: Record<string, any>[];
+  noindex?: boolean;
+}
+const { title, description, image, schema, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} image={image} schema={schema} noindex={noindex} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <FloatingCTA />
+
+    <!-- Scroll-reveal: reveals any element with class "reveal" as it enters the viewport -->
+    <script>
+      const reveal = () => {
+        const els = document.querySelectorAll('.reveal:not(.is-visible)');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const delay = el.dataset.delay;
+                if (delay) el.style.transitionDelay = `${delay}ms`;
+                el.classList.add('is-visible');
+                obs.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      };
+      reveal();
+      document.addEventListener('astro:after-swap', reveal);
+    </script>
+  </body>
+</html>

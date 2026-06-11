@@ -1,0 +1,115 @@
+---
+import { site, towns } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path-relative or absolute OG image. Defaults to /og-default.svg */
+  image?: string;
+  /** Extra JSON-LD objects to inject for this page (e.g. Service, FAQPage). */
+  schema?: Record<string, any>[];
+  noindex?: boolean;
+}
+
+// NOTE: SVG works for previews, but for best WhatsApp/Facebook/LinkedIn
+// support, export a 1200x630 PNG named og-default.png and switch this default.
+const { title, description, image = '/og-default.svg', schema = [], noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+
+// ---- Global LocalBusiness / GeneralContractor schema (great for local SEO) ----
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': `${Astro.site}#organization`,
+  name: site.name,
+  description: site.shortDescription,
+  url: Astro.site?.href,
+  telephone: site.phoneE164,
+  ...(site.email ? { email: site.email } : {}),
+  image: ogImage,
+  logo: new URL('/logo.svg', Astro.site).href,
+  priceRange: site.priceRange,
+  foundingDate: String(site.foundingYear),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.line1}, ${site.address.line2}`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  openingHoursSpecification: site.openingHoursSpec.map((o) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: o.days,
+    opens: o.opens,
+    closes: o.closes,
+  })),
+  areaServed: towns.map((t) => ({
+    '@type': 'City',
+    name: t.name,
+    geo: { '@type': 'GeoCoordinates', latitude: t.lat, longitude: t.lng },
+  })),
+  sameAs: [site.social.instagram, site.social.facebook, site.social.youtube, site.social.googleBusiness].filter(Boolean),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: Astro.site?.href,
+};
+
+const allSchema = [businessSchema, websiteSchema, ...schema];
+---
+
+<!-- Charset & viewport -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Primary meta -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta name="author" content={site.name} />
+<meta name="theme-color" content="#ffffff" />
+
+<!-- Geo meta (local SEO signals) -->
+<meta name="geo.region" content="IN-KA" />
+<meta name="geo.placename" content={site.address.city} />
+<meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+<meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en_IN" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Icons & fonts -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Structured data -->
+{allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

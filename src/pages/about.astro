@@ -1,0 +1,91 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Icon from '@/components/Icon.tsx';
+import StatCounter from '@/components/react/StatCounter.tsx';
+import { site, advantages, whatsappLink } from '@/data/site';
+
+const values = [
+  { icon: 'ShieldCheck', title: 'Integrity', text: 'Honest estimates and honest timelines. We say what we mean.' },
+  { icon: 'Gem', title: 'Quality', text: 'Engineered to outlast the coastal climate, not just to pass inspection.' },
+  { icon: 'Clock', title: 'Reliability', text: 'We respect your time and your money with milestone discipline.' },
+];
+---
+
+<Layout
+  title="About Us — Coastal Karnataka's Trusted Builders"
+  description={`Learn about ${site.name}: our story, values and the team building quality homes and commercial spaces across Udupi, Mangalore and the coastal Karnataka belt since ${site.foundingYear}.`}
+>
+  <!-- Hero -->
+  <section class="bg-sand pt-36 pb-16 sm:pt-44 sm:pb-20">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <span class="eyebrow no-rule reveal">Our story</span>
+        <h1 class="reveal mt-5 h-display text-4xl leading-[1.06] sm:text-5xl lg:text-[3.4rem]" data-delay="60">
+          A local team with a simple promise: build it like it's our own.
+        </h1>
+        <p class="reveal mt-6 text-lg leading-relaxed text-muted" data-delay="120">
+          Founded in {site.foundingYear}, Vision Build Constructions grew from a small crew of coastal-Karnataka craftsmen into a full-service builder serving families and businesses from Mangalore to Gokarna. We've stayed close to our roots — and to every client.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image + stats -->
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="reveal overflow-hidden rounded-[1.5rem] shadow-soft">
+        <img src="/images/about.jpg" alt="Vision Build Constructions team on site" width="1200" height="900" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+      </div>
+      <div class="reveal" data-delay="80">
+        <span class="eyebrow">Our mission</span>
+        <h2 class="mt-4 h-display text-3xl sm:text-4xl">Make quality construction transparent and stress-free</h2>
+        <p class="mt-5 leading-relaxed text-muted">
+          Too many building projects run over budget, over time and under quality. We exist to change that on the Karnataka coast — with itemised pricing, milestone tracking and engineering built for salt air and monsoon. You always know what's happening, what it costs and when it'll be done.
+        </p>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="link-underline mt-7">Talk to our team <Icon name="ArrowRight" size={15} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section class="bg-ink py-16 sm:py-20">
+    <div class="container-x">
+      <div class="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        {site.stats.map((s) => <StatCounter client:visible value={s.value} suffix={s.suffix} label={s.label} light={true} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading eyebrow="What we stand for" title="Values that shape every build" />
+      <div class="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-3">
+        {values.map((v, i) => (
+          <div class="reveal" data-delay={i * 60}>
+            <div class="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-sand text-accent"><Icon name={v.icon} size={22} /></div>
+            <h3 class="mt-5 font-display text-xl font-semibold text-ink">{v.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose -->
+  <section class="section bg-sand">
+    <div class="container-x">
+      <SectionHeading eyebrow="The Vision Build difference" title="Why clients keep recommending us" />
+      <div class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {advantages.map((a, i) => (
+          <div class="reveal" data-delay={(i % 3) * 60}>
+            <div class="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-paper text-accent"><Icon name={a.icon} size={22} /></div>
+            <h3 class="mt-5 font-display text-lg font-semibold text-ink">{a.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

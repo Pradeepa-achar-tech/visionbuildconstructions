@@ -1,0 +1,14 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+}
+const { eyebrow, title, subtitle, align = 'center' } = Astro.props;
+---
+<div class:list={['reveal max-w-2xl', align === 'center' ? 'mx-auto text-center' : 'text-left']}>
+  {eyebrow && <span class:list={['eyebrow', align === 'center' && 'no-rule']}>{eyebrow}</span>}
+  <h2 class="mt-4 h-display text-3xl sm:text-4xl md:text-[2.7rem]" set:html={title} />
+  {subtitle && <p class="mt-5 text-base leading-relaxed text-muted">{subtitle}</p>}
+</div>

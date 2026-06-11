@@ -1,0 +1,125 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.tsx';
+import { site, services, towns, whatsappLink, telLink } from '@/data/site';
+
+const mapsQuery = encodeURIComponent(`${site.address.line1}, ${site.address.city}, ${site.address.state}`);
+---
+
+<Layout
+  title="Contact — Free Site Visit & Construction Quote"
+  description={`Contact ${site.name} for a free consultation and construction estimate in coastal Karnataka. Call ${site.phoneDisplay} or message us on WhatsApp.`}
+>
+  <section class="bg-sand pt-36 pb-16 sm:pt-44 sm:pb-20">
+    <div class="container-x">
+      <span class="eyebrow no-rule reveal">Get in touch</span>
+      <h1 class="reveal mt-5 h-display text-4xl sm:text-5xl lg:text-6xl" data-delay="60">Let's build something great</h1>
+      <p class="reveal mt-5 max-w-2xl text-lg leading-relaxed text-muted" data-delay="120">Tell us about your project and we'll get back fast — usually within a few hours during working time.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <!-- Contact info -->
+      <div class="space-y-4">
+        <a href={telLink} class="reveal card flex items-center gap-4 p-6 hover:border-ink/30 hover:shadow-soft">
+          <div class="grid h-12 w-12 place-items-center rounded-full bg-sand text-accent"><Icon name="Phone" size={22} /></div>
+          <div><p class="text-sm text-muted">Call us</p><p class="font-display text-lg font-semibold text-ink">{site.phoneDisplay}</p></div>
+        </a>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="reveal card flex items-center gap-4 p-6 hover:border-ink/30 hover:shadow-soft" data-delay="60">
+          <div class="grid h-12 w-12 place-items-center rounded-full bg-[#1faa54]/10 text-[#1faa54]"><Icon name="MessageCircle" size={22} /></div>
+          <div><p class="text-sm text-muted">WhatsApp</p><p class="font-display text-lg font-semibold text-ink">Chat with us now</p></div>
+        </a>
+        {site.email && (
+          <a href={`mailto:${site.email}`} class="reveal card flex items-center gap-4 p-6 hover:border-ink/30 hover:shadow-soft" data-delay="120">
+            <div class="grid h-12 w-12 place-items-center rounded-full bg-sand text-accent"><Icon name="Mail" size={22} /></div>
+            <div><p class="text-sm text-muted">Email</p><p class="font-display text-lg font-semibold text-ink">{site.email}</p></div>
+          </a>
+        )}
+        <div class="reveal card flex items-center gap-4 p-6" data-delay="160">
+          <div class="grid h-12 w-12 place-items-center rounded-full bg-sand text-accent"><Icon name="MapPin" size={22} /></div>
+          <div><p class="text-sm text-muted">Visit / Office hours</p><p class="font-medium text-ink">{site.address.line1}, {site.address.city}</p><p class="text-sm text-muted">{site.hours}</p></div>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal overflow-hidden rounded-2xl border border-line" data-delay="200">
+          <iframe
+            title={`Map to ${site.name}`}
+            width="100%" height="240" style="border:0;" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- WhatsApp enquiry form -->
+      <div class="reveal rounded-2xl border border-line bg-cream p-7 sm:p-9" data-delay="80">
+        <h2 class="font-display text-2xl font-semibold text-ink">Request a free quote</h2>
+        <p class="mt-1.5 text-sm text-muted">Fill this in and tap send — it opens WhatsApp with your details ready to go.</p>
+        <form id="enquiry-form" class="mt-6 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-ink" for="name">Name *</label>
+              <input id="name" name="name" required placeholder="Your name" class="form-input" />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-ink" for="phone">Phone *</label>
+              <input id="phone" name="phone" required type="tel" inputmode="tel" placeholder="Your mobile number" class="form-input" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-ink" for="town">Location</label>
+              <select id="town" name="town" class="form-input">
+                <option value="">Select town</option>
+                {towns.map((t) => <option value={t.name}>{t.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-ink" for="service">Service needed</label>
+              <select id="service" name="service" class="form-input">
+                <option value="">Select service</option>
+                {services.map((s) => <option value={s.title}>{s.title}</option>)}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-ink" for="message">Project details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Plot size, budget range, timeline, anything else…" class="form-input resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-whatsapp w-full">
+            <Icon name="MessageCircle" size={18} /> Send on WhatsApp
+          </button>
+          <p class="text-center text-xs text-muted">No spam. Your details are only used to respond to your enquiry.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .form-input {
+    @apply w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink
+           placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+</style>
+
+<script is:inline define:vars={{ waNumber: site.whatsappNumber, brand: site.name }}>
+  const form = document.getElementById('enquiry-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const get = (k) => (data.get(k) || '').toString().trim();
+    const lines = [
+      `New enquiry for ${brand}`,
+      '',
+      `Name: ${get('name')}`,
+      `Phone: ${get('phone')}`,
+      get('town') ? `Location: ${get('town')}` : '',
+      get('service') ? `Service: ${get('service')}` : '',
+      get('message') ? `Details: ${get('message')}` : '',
+    ].filter(Boolean);
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>

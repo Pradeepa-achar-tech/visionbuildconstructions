@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-muted font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    @apply bg-ink text-paper;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Buttons — restrained, editorial */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.95rem] font-medium
+           transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-ink-800 hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-paper hover:bg-accent-dark hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border border-ink/15 bg-transparent text-ink hover:border-ink/40 hover:-translate-y-0.5;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#1faa54] text-white hover:bg-[#188f46] hover:-translate-y-0.5;
+  }
+
+  /* Small uppercase label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-accent/50;
+  }
+  .eyebrow.no-rule::before { content: none; }
+
+  .card {
+    @apply rounded-2xl border border-line bg-paper transition-all duration-500;
+  }
+
+  /* Editorial display heading sizes */
+  .h-display {
+    @apply font-display font-semibold leading-[1.04] tracking-tightest text-ink;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 font-medium text-ink;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-100 bg-ink transition-transform duration-300;
+  }
+  .link-underline:hover::after { @apply origin-left; }
+}
+
+/* Scroll-reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

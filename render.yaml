@@ -1,0 +1,26 @@
+# Render Blueprint — deploys this Astro site as a FREE Static Site.
+# Static Sites on Render are free, globally served via CDN, and never
+# spin down (unlike free Web Services). Push to your Git repo, then in the
+# Render dashboard: New + > Blueprint > pick this repo.
+services:
+  - type: web
+    runtime: static
+    name: vision-build-constructions
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    # Pretty-URL fallback + security headers
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      # Serve the custom 404 for unknown paths
+      - type: rewrite
+        source: /404
+        destination: /404.html
